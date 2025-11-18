@@ -1,0 +1,41 @@
+{#
+{
+  "hero": {
+    "icon_char": "💳",
+    "icon_background": "@colors.berkeley",
+    "title_html": "Mai este un pas și <span style=\"color:@{colors.jade};\">pleci la drum</span>!",
+    "message_lines": [
+      "Rezervarea <strong>@{booking_number}</strong> este pregătită. Pentru a o securiza, achită avansul solicitat.",
+      "După plată vei primi confirmarea finală și toate detaliile de predare."
+    ],
+    "badge_label": "Așteaptă plata avansului",
+    "badge_background": "#e9eef8",
+    "badge_color": "@colors.berkeley"
+  },
+  "payment_callout": {
+    "title": "Finalizează plata avansului",
+    "description": "@{payment_advance_instruction}",
+    "button_label": "Plătește acum",
+    "button_url": "@payment_link",
+    "button_background": "@colors.jade",
+    "button_color": "#ffffff"
+  },
+  "cta_buttons": [
+    {
+      "label": "Trimite dovada plății",
+      "url": "@links.contact_email",
+      "variant": "primary"
+    },
+    {
+      "label": "Sună-ne imediat",
+      "url": "@links.support_phone",
+      "variant": "secondary"
+    }
+  ],
+  "footer_note": "După confirmarea plății îți trimitem contractul și instrucțiunile exacte pentru predarea mașinii.",
+  "reservation_title": "Finalizează rezervarea"
+}
+#}
+{{ header|raw }}
+{% include 'booking/base_email.twig' %}
+{{ footer|raw }}

@@ -1,0 +1,470 @@
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#FFFFFF; border:1px solid #E9EDF3; border-radius:16px;">
+                <tr>
+                    <td align="center" style="padding:32px 24px 8px 24px;">
+                        <table role="presentation" cellpadding="0" cellspacing="0">
+                            <tr>
+                                <td align="center" valign="middle" style="width:96px; height:96px; background-color:{{ hero.icon_background|default('#E6F4EC') }}; border-radius:48px;">
+                                    <span style="font-family:Arial, sans-serif; font-size:48px; line-height:96px; color:{{ hero.icon_color|default('#206442') }}; display:inline-block;">{{ hero.icon_char|default('✓') }}</span>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td align="center" style="padding:16px 24px 8px 24px; font-family:Arial, sans-serif; color:#1A3661; font-size:28px; font-weight:800;">
+                        {% if hero.title_html %}
+                            {{ hero.title_html|raw }}
+                        {% else %}
+                            Rezervarea este <span style="color:#206442;">confirmată!</span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                <tr>
+                    <td align="center" style="padding:8px 24px 0 24px; font-family:Arial, sans-serif; color:#333333; font-size:16px; line-height:24px;">
+                        {% if hero.message_lines %}
+                            {% for line in hero.message_lines %}
+                                <p style="margin:0 0 12px 0;">{{ line|raw }}</p>
+                            {% endfor %}
+                        {% else %}
+                            Mulțumim, <strong>{{ customer_name }}</strong>! Mașina ta te așteaptă la aeroport.<br />
+                            <span style="color:#206442; font-weight:700;">Ne vedem acasă!</span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% set badge_label = hero.badge_label|default(reservation_badge|default('Rezervarea #' ~ reservation_id)) %}
+                {% if badge_label %}
+                    <tr>
+                        <td align="center" style="padding:16px 24px 0 24px;">
+                            <table role="presentation" cellpadding="0" cellspacing="0" style="background-color:{{ hero.badge_background|default('#E6F4EC') }}; border-radius:999px;">
+                                <tr>
+                                    <td style="font-family:Arial, sans-serif; color:{{ hero.badge_color|default('#206442') }}; font-size:14px; font-weight:700; padding:10px 18px;">
+                                        {{ badge_label }}
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                {% endif %}
+
+                <tr>
+                    <td style="height:24px; line-height:24px; font-size:0;">&nbsp;</td>
+                </tr>
+
+                {% if wheel_prize %}
+                    <tr>
+                        <td style="padding:0 24px 16px 24px;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid rgba(32,100,66,0.25); border-radius:16px; background-color:#E6F4EC;">
+                                <tr>
+                                    <td style="padding:18px 20px; font-family:Arial, sans-serif; font-size:14px; color:#1A3661;">
+                                        <div style="font-size:16px; font-weight:700; padding-bottom:6px;">{{ wheel_prize.title }}</div>
+                                        <div style="padding-bottom:6px; color:#355072;">{{ wheel_prize.description }}</div>
+                                        {% if wheel_prize.discount_label %}
+                                        <div style="font-weight:700; color:#206442; padding-bottom:4px;">{{ wheel_prize.discount_label }}</div>
+                                        {% endif %}
+                                        {% if wheel_prize.expiry_label %}
+                                        <div style="font-size:12px; color:#355072;">{{ wheel_prize.expiry_label }}</div>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                {% endif %}
+
+                <tr>
+                    <td align="center" style="padding:0 24px; font-family:Arial, sans-serif; color:#1A3661; font-size:22px; font-weight:800;">
+                        {{ reservation_title|default('Detaliile rezervării tale') }}
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding:16px 24px 24px 24px;">
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                            <tr>
+                                <td valign="top" width="50%" style="padding-right:10px;">
+                                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:12px;">
+                                        <tr>
+                                            <td style="font-family:Arial, sans-serif; color:#1A3661; font-weight:700; font-size:14px; padding-bottom:4px;">
+                                                Mașina ta
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-family:Arial, sans-serif; color:#555555; font-size:14px; text-transform:capitalize;">
+                                                {{ car_name }}
+                                            </td>
+                                        </tr>
+                                    </table>
+
+                                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:12px;">
+                                        <tr>
+                                            <td style="font-family:Arial, sans-serif; color:#1A3661; font-weight:700; font-size:14px; padding-bottom:4px;">
+                                                Perioada
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-family:Arial, sans-serif; color:#555555; font-size:14px;">
+                                                <strong>Ridicare:</strong> {{ rental_start_date }}{% if rental_start_time %} {{ rental_start_time }}{% endif %}
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-family:Arial, sans-serif; color:#555555; font-size:14px;">
+                                                <strong>Returnare:</strong> {{ rental_end_date }}{% if rental_end_time %} {{ rental_end_time }}{% endif %}
+                                            </td>
+                                        </tr>
+                                    </table>
+
+                                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:12px;">
+                                        <tr>
+                                            <td style="font-family:Arial, sans-serif; color:#1A3661; font-weight:700; font-size:14px; padding-bottom:4px;">
+                                                Locația
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-family:Arial, sans-serif; color:#555555; font-size:14px;">
+                                                Aeroport Henri Coandă, Otopeni
+                                            </td>
+                                        </tr>
+                                    </table>
+
+                                    {% if services_count > 0 %}
+                                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                                        <tr>
+                                            <td style="font-family:Arial, sans-serif; color:#1A3661; font-weight:700; font-size:14px; padding-bottom:4px;">
+                                                Servicii selectate
+                                            </td>
+                                        </tr>
+                                        {% for service in services %}
+                                        <tr>
+                                            <td style="font-family:Arial, sans-serif; color:#555555; font-size:14px;">
+                                                {{ service.name }} - {{ service.price }}
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </table>
+                                    {% endif %}
+                                </td>
+
+                                <td valign="top" width="50%" style="padding-left:10px;">
+                                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F3F8FB; border-radius:12px;">
+                                        <tr>
+                                            <td style="padding:12px 14px;">
+                                                <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                                                    <tr>
+                                                        <td style="font-family:Arial, sans-serif; color:#1A3661; font-weight:700; font-size:14px; padding-bottom:6px;">
+                                                            Costul total
+                                                        </td>
+                                                    </tr>
+                                                  <tr>
+                                                        <td style="font-family:Arial, sans-serif; color:#555555; font-size:14px; padding-bottom:4px;">
+                                                            Pret per zi: {{ pricePerDay }} x {{ days }} zile
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td style="font-family:Arial, sans-serif; color:#555555; font-size:14px; padding-bottom:4px;">
+                                                            Subtotal: {{ sub_total|default(price_per_day) }}
+                                                        </td>
+                                                    </tr>
+                                                    {% if services_count > 0 %}
+                                                    <tr>
+                                                        <td style="font-family:Arial, sans-serif; color:#555555; font-size:14px; padding-bottom:4px;">
+                                                            Servicii: +{{ total_services }}
+                                                        </td>
+                                                    </tr>
+                                                    {% endif %}
+                                                    {% if wheel_prize_discount_raw is defined and wheel_prize_discount_raw > 0 %}
+                                                    <tr>
+                                                        <td style="font-family:Arial, sans-serif; color:#206442; font-size:14px; padding-bottom:4px; font-weight:700;">
+                                                            Premiu Roata Norocului: -{{ wheel_prize_discount }}
+                                                        </td>
+                                                    </tr>
+                                                    {% endif %}
+                                                    {% if coupon_amount_raw is defined and coupon_amount_raw > 0 %}
+                                                    <tr>
+                                                        <td style="font-family:Arial, sans-serif; color:#206442; font-size:14px; padding-bottom:4px; font-weight:700;">
+                                                            Reducere: -{{ coupon_amount }}
+                                                        </td>
+                                                    </tr>
+                                                    {% endif %}
+                                                    {% if offers_discount_raw is defined and offers_discount_raw > 0 %}
+                                                    <tr>
+                                                        <td style="font-family:Arial, sans-serif; color:#206442; font-size:14px; padding-bottom:4px; font-weight:700;">
+                                                            Promoții: -{{ offers_discount }}
+                                                        </td>
+                                                    </tr>
+                                                    {% endif %}
+                                                    <tr>
+                                                        <td style="font-family:Arial, sans-serif; color:#206442; font-size:26px; font-weight:800; padding-top:4px;">
+                                                            {{ total }}
+                                                        </td>
+                                                    </tr>
+                                                  {% if with_deposit > 0 %}
+<tr>
+                                                        <td style="font-family:Arial, sans-serif; color:#555555; font-size:14px; padding-bottom:4px;">
+                                                            Garantie: {{ car_deposit }}
+                                                        </td>
+                                                    </tr>
+                                                  {% endif %}
+                                                    <tr>
+                                                        <td style="font-family:Arial, sans-serif; color:#777777; font-size:12px; padding-top:4px;">
+                                                            *Preț final, fără taxe ascunse
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </table>
+
+                                    {% if flight_number %}
+                                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px;">
+                                        <tr>
+                                            <td style="font-family:Arial, sans-serif; color:#1A3661; font-weight:700; font-size:14px; padding-bottom:4px;">
+                                                Zborul tău
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-family:Arial, sans-serif; color:#555555; font-size:14px;">
+                                                {{ flight_number }}
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="height:1px; background-color:#E9EDF3; font-size:0; line-height:0;">&nbsp;</td>
+                </tr>
+
+                <tr>
+                    <td style="padding:16px 24px 8px 24px;">
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                            <tr>
+                                <td width="50%" style="vertical-align:top; padding-right:10px;">
+                                    <table role="presentation" width="100%">
+                                        <tr><td style="font-family:Arial, sans-serif; color:#1A3661; font-size:14px; font-weight:700; padding-bottom:4px;">Nume</td></tr>
+                                        <tr><td style="font-family:Arial, sans-serif; color:#555555; font-size:14px;">{{ customer_name }}</td></tr>
+                                    </table>
+                                </td>
+                                <td width="50%" style="vertical-align:top; padding-left:10px;">
+                                    <table role="presentation" width="100%">
+                                        <tr><td style="font-family:Arial, sans-serif; color:#1A3661; font-size:14px; font-weight:700; padding-bottom:4px;">Telefon</td></tr>
+                                        <tr><td style="font-family:Arial, sans-serif; color:#555555; font-size:14px;">{{ customer_phone }}</td></tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <tr><td height="8" style="line-height:8px; font-size:0;">&nbsp;</td></tr>
+                            <tr>
+                                <td width="50%" style="vertical-align:top; padding-right:10px;">
+                                    <table role="presentation" width="100%">
+                                        <tr><td style="font-family:Arial, sans-serif; color:#1A3661; font-size:14px; font-weight:700; padding-bottom:4px;">Email</td></tr>
+                                        <tr><td style="font-family:Arial, sans-serif; color:#555555; font-size:14px;">{{ customer_email }}</td></tr>
+                                    </table>
+                                </td>
+                                <td width="50%" style="vertical-align:top; padding-left:10px;">
+                                    <table role="presentation" width="100%">
+                                        <tr><td style="font-family:Arial, sans-serif; color:#1A3661; font-size:14px; font-weight:700; padding-bottom:4px;">Plan de închiriere</td></tr>
+                                        <tr><td style="font-family:Arial, sans-serif; color:#555555; font-size:14px;">{{ rental_plan_type|default('') }}</td></tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+
+                {% if services_count > 0 %}
+                <tr>
+                    <td style="padding:8px 24px 16px 24px;">
+                        <table role="presentation" width="100%">
+                            <tr>
+                                <td style="font-family:Arial, sans-serif; color:#1A3661; font-size:14px; font-weight:700; padding-bottom:6px;">
+                                    Servicii suplimentare
+                                </td>
+                            </tr>
+                            {% for service in services %}
+                            <tr>
+                                <td style="font-family:Arial, sans-serif; color:#555555; font-size:14px; padding:4px 0;">
+                                    <table role="presentation" width="100%">
+                                        <tr>
+                                            <td align="left" style="font-family:Arial, sans-serif; color:#555555; font-size:14px;">{{ service.name }}</td>
+                                            <td align="right" style="font-family:Arial, sans-serif; color:#555555; font-size:14px;">{{ service.price }}</td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </table>
+                    </td>
+                </tr>
+                {% endif %}
+
+                {% if applied_offers_count is defined and applied_offers_count > 0 %}
+                <tr>
+                    <td style="padding:8px 24px 16px 24px;">
+                        <table role="presentation" width="100%">
+                            <tr>
+                                <td style="font-family:Arial, sans-serif; color:#1A3661; font-size:14px; font-weight:700; padding-bottom:6px;">
+                                    Oferte aplicate
+                                </td>
+                            </tr>
+                            {% for offer in applied_offers %}
+                            <tr>
+                                <td style="font-family:Arial, sans-serif; color:#555555; font-size:14px; padding:4px 0;">
+                                    <table role="presentation" width="100%">
+                                        <tr>
+                                            <td align="left" style="font-family:Arial, sans-serif; color:#555555; font-size:14px;">
+                                                <div style="font-weight:700; color:#1A3661;">{{ offer.title }}</div>
+                                                {% if offer.discount_label %}
+                                                <div style="color:#206442; font-weight:600;">{{ offer.discount_label }}</div>
+                                                {% endif %}
+                                                {% if offer.included_service %}
+                                                <div style="color:#355072;">Serviciu inclus: {{ offer.included_service }}</div>
+                                                {% endif %}
+                                                {% if offer.free_days %}
+                                                <div style="color:#355072;">Zile gratuite: {{ offer.free_days }}</div>
+                                                {% endif %}
+                                                {% if offer.deposit_waiver %}
+                                                <div style="color:#355072;">Depozitul este eliminat prin această ofertă.</div>
+                                                {% endif %}
+                                            </td>
+                                            {% if offer.discount_amount_raw is defined and offer.discount_amount_raw > 0 %}
+                                            <td align="right" style="font-family:Arial, sans-serif; color:#206442; font-size:14px; font-weight:700;">{{ offer.discount_amount_signed }}</td>
+                                            {% endif %}
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </table>
+                    </td>
+                </tr>
+                {% endif %}
+
+                {% if payment_link %}
+                <tr>
+                    <td style="padding:0 24px 24px 24px;">
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                            <tr>
+                                <td style="font-family:Arial, sans-serif; color:#1A3661; font-size:14px; font-weight:700; padding-bottom:6px;">
+                                    Plătește prin Stripe
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a href="{{ payment_link }}" style="display:inline-block; padding:12px 25px; background-color:#38B275; color:#FFFFFF; text-decoration:none; font-size:16px; font-weight:bold; border-radius:5px; border:1px solid #38B275;">
+                                        Plătește
+                                    </a>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                {% endif %}
+            </table>
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding:0 24px 24px 24px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#1A3661; border-radius:16px;">
+                <tr>
+                    <td align="center" style="padding:24px; font-family:Arial, sans-serif; color:#FFFFFF; font-size:22px; font-weight:800;">
+                        Ce urmează?
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:0 24px 24px 24px;">
+                        <table role="presentation" width="100%">
+                            <tr>
+                                <td width="33.33%" align="center" valign="top" style="padding:8px;">
+                                    <table role="presentation" width="100%" style="width:100%;">
+                                        <tr>
+                                            <td align="center" style="padding:0;">
+                                                <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="width:56px; height:56px; background-color:#206442; border-radius:50%;">
+                                                    <tr>
+                                                        <td align="center" valign="middle" style="font-family:Arial, sans-serif; color:#FFFFFF; font-size:20px; font-weight:bold; line-height:56px; text-align:center; width:56px; height:56px; border-radius:50%;">1</td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-family:Arial, sans-serif; color:#FFFFFF; font-weight:700; font-size:16px; padding-top:8px;" align="center">La aterizare</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-family:Arial, sans-serif; color:#D1DAE6; font-size:13px; line-height:19px; padding-top:4px;" align="center">Sună-ne când ieși din terminal</td>
+                                        </tr>
+                                    </table>
+                                </td>
+                                <td width="33.33%" align="center" valign="top" style="padding:8px;">
+                                    <table role="presentation" width="100%" style="width:100%;">
+                                        <tr>
+                                            <td align="center" style="padding:0;">
+                                                <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="width:56px; height:56px; background-color:#206442; border-radius:50%;">
+                                                    <tr>
+                                                        <td align="center" valign="middle" style="font-family:Arial, sans-serif; color:#FFFFFF; font-size:20px; font-weight:bold; line-height:56px; text-align:center; width:56px; height:56px; border-radius:50%;">2</td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-family:Arial, sans-serif; color:#FFFFFF; font-weight:700; font-size:16px; padding-top:8px;" align="center">Te întâlnim</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-family:Arial, sans-serif; color:#D1DAE6; font-size:13px; line-height:19px; padding-top:4px;" align="center">Ajungem în sub 5 minute</td>
+                                        </tr>
+                                    </table>
+                                </td>
+                                <td width="33.33%" align="center" valign="top" style="padding:8px;">
+                                    <table role="presentation" width="100%" style="width:100%;">
+                                        <tr>
+                                            <td align="center" style="padding:0;">
+                                                <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="width:56px; height:56px; background-color:#206442; border-radius:50%;">
+                                                    <tr>
+                                                        <td align="center" valign="middle" style="font-family:Arial, sans-serif; color:#FFFFFF; font-size:20px; font-weight:bold; line-height:56px; text-align:center; width:56px; height:56px; border-radius:50%;">3</td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-family:Arial, sans-serif; color:#FFFFFF; font-weight:700; font-size:16px; padding-top:8px;" align="center">Drum bun!</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-family:Arial, sans-serif; color:#D1DAE6; font-size:13px; line-height:19px; padding-top:4px;" align="center">Primești cheile și pleci acasă</td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table role="presentation" align="center" style="margin:auto; margin-top:16px; background-color:#E6F4EC; border-radius:12px;">
+                            <tr>
+                                <td style="padding:14px 18px; font-family:Arial, sans-serif; color:#1A3661; font-size:14px;" align="center">
+                                    Contactează-ne oricând: <a href="tel:{{ support_phone_link|default('+40723817551') }}" style="color:#206442; font-weight:700;">{{ support_phone|default('+40 723 817 551') }}</a> — Disponibili 24/7
+                                </td>
+                            </tr>
+                        </table>
+
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <tr>
+        <td align="center" style="padding:0 24px 0 24px; font-family:Arial, sans-serif; color:#666666; font-size:13px;">
+            {% if footer_note %}
+                {{ footer_note|raw }}
+            {% else %}
+                Vei primi o confirmare prin email cu toate detaliile rezervării.
+            {% endif %}
+        </td>
+    </tr>
+
+    <tr>
+        <td height="16" style="line-height:16px; font-size:0;">&nbsp;</td>
+    </tr>

@@ -1,0 +1,33 @@
+{#
+{
+  "hero": {
+    "icon_char": "📝",
+    "icon_background": "@colors.jadeLight",
+    "title_html": "Cererea ta a ajuns la <span style=\"color:@{colors.jade};\">DaCars</span>!",
+    "message_lines": [
+      "Mulțumim, <strong>@{customer_display_name}</strong>! Echipa noastră verifică disponibilitatea mașinii alese.",
+      "Primești confirmarea finală în cel mai scurt timp, împreună cu pașii următori."
+    ],
+    "badge_label": "Cerere @{booking_number}",
+    "badge_background": "#dff5eb",
+    "badge_color": "@colors.jade"
+  },
+  "cta_buttons": [
+    {
+      "label": "Descoperă flota completă",
+      "url": "@links.fleet",
+      "variant": "primary"
+    },
+    {
+      "label": "Contactează-ne rapid",
+      "url": "@links.contact_phone",
+      "variant": "secondary"
+    }
+  ],
+  "footer_note": "Ținem legătura prin email și telefon pentru orice actualizare legată de rezervare.",
+  "reservation_title": "Detaliile cererii tale"
+}
+#}
+{{ header|raw }}
+{% include 'booking/base_email.twig' %}
+{{ footer|raw }}

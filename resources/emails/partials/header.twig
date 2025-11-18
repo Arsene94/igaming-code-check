@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html {{ html_attributes }}>
+<head>
+    <meta charset="UTF-8" />
+    <title>{{ site_title }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <style>
+        body, table, td, p { margin:0; padding:0; }
+        img { border:0; outline:none; text-decoration:none; -ms-interpolation-mode:bicubic; display:block; }
+        table { border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt; }
+        a { text-decoration:none; }
+        @media only screen and (max-width: 620px) {
+            .bb-wrap { width:100% !important; }
+            .bb-px { padding-left:16px !important; padding-right:16px !important; }
+            .bb-text-right { text-align:right !important; padding-top:8px !important; }
+            .bb-logo-cell { text-align:center !important; padding-top:8px !important; }
+            .bb-logo { max-width:160px !important; height:auto !important; }
+        }
+    </style>
+</head>
+<body class="bb-bg-body" {{ body_attributes }} style="background-color:#F6F7F9;">
+
+<center role="article" aria-roledescription="email">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F6F7F9;">
+        <tr>
+            <td align="center">
+                <table role="presentation" class="bb-wrap" width="600" cellpadding="0" cellspacing="0" style="width:600px; max-width:600px;">
+                    <tr>
+                        <td class="bb-px" style="padding:0 24px;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#FFFFFF; border-radius:16px; border:1px solid #E9EDF3;">
+                                <tr>
+                                    <td style="padding:18px 20px;">
+                                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td class="bb-header-shadow" style="text-align:left; font-family:Arial, sans-serif; color:#FFFFFF; font-size:13px;">
+                                                    <span style="visibility:hidden; white-space:nowrap;">{{ date_time }}</span>
+                                                </td>
+                                                <td class="bb-logo-cell" style="text-align:center;">
+                                                    <a href="{{ site_url }}" aria-label="{{ site_title }}" style="display:inline-block;">
+                                                        <img class="bb-logo" src="{{ site_logo }}" alt="{{ site_title }}" width="200" style="max-height:{{ max_height_for_logo }}px; height:auto; width:auto; max-width:230px;">
+                                                    </a>
+                                                </td>
+                                                <td class="bb-text-right" style="text-align:right; font-family:Arial, sans-serif; color:#191919; font-size:13px; white-space:nowrap;">
+                                                    {{ date_time }}
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="height:4px; background:linear-gradient(90deg, #1A3661 0%, #206442 100%); border-bottom-left-radius:16px; border-bottom-right-radius:16px;"></td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td height="24" style="line-height:24px; font-size:0;">&nbsp;</td>
+                    </tr>
+
+                    <tr>
+                        <td align="center">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F6F7F9;">
+                                <tr>
+                                    <td align="center">
+                                        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px; max-width:600px;">
+                                            <tr>
+                                                <td style="padding:0 24px;">

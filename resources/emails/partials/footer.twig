@@ -1,0 +1,132 @@
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td height="16" style="line-height:16px; font-size:0;">&nbsp;</td>
+                    </tr>
+
+                    <tr>
+                        <td class="bb-px" align="center" style="padding:0 24px 24px 24px;">
+                            <table role="presentation" width="552" cellpadding="0" cellspacing="0" style="width:100%; max-width:552px; background-color:#1A3661; border-radius:16px;">
+                                <tr>
+                                    <td style="padding:24px;">
+                                        <table role="presentation" width="100%">
+                                            <tr>
+                                                <td width="50%" style="vertical-align:top; padding-right:12px;">
+                                                    <table role="presentation" width="100%">
+                                                        <tr>
+                                                            <td style="font-family:Arial, sans-serif; color:#FFFFFF; font-size:22px; font-weight:700; padding-bottom:8px;">
+                                                                {{ site_title }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="font-family:Arial, sans-serif; color:#D1DAE6; font-size:14px; line-height:20px;">
+                                                                {{ site_description|default('Mașini oneste pentru români onești. Predare în aeroport în sub 5 minute, fără taxe ascunse.') }}
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+
+                                                <td width="50%" style="vertical-align:top; padding-left:12px;">
+                                                    <table role="presentation" width="100%">
+                                                        <tr>
+                                                            <td style="font-family:Arial, sans-serif; color:#FFFFFF; font-size:16px; font-weight:600; padding-bottom:8px;">
+                                                                Contact
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="font-family:Arial, sans-serif; color:#D1DAE6; font-size:14px; line-height:22px;">
+                                                                <div>Telefon: <a href="tel:{{ site_phone_link|default('+40723817551') }}" style="color:#38B275;">{{ site_phone|default('+40 723 817 551') }}</a></div>
+                                                                <div>Email: <a href="mailto:{{ site_email }}" style="color:#38B275;">{{ site_email }}</a></div>
+                                                                <div>Locație: {{ site_address|default('Aeroportul Henri Coandă, Otopeni') }}</div>
+                                                                <div>Program: {{ site_availability|default('24/7') }}</div>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>
+
+                                        <table role="presentation" width="100%" style="margin-top:16px;">
+                                            <tr>
+                                                <td style="height:1px; background-color:#2A4A7A; font-size:0; line-height:0;">&nbsp;</td>
+                                            </tr>
+                                        </table>
+
+                                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:16px;">
+                                            <tr>
+                                                <td style="font-family:Arial, sans-serif; color:#D1DAE6; font-size:12px;">
+                                                    {{ copyright }}
+                                                </td>
+                                                <td align="right" style="text-align:right;">
+                                                    <table role="presentation" cellpadding="0" cellspacing="0" align="right">
+                                                        <tr>
+                                                            {% if footer_links %}
+                                                                {% for link in footer_links %}
+                                                                <td style="font-family:Arial, sans-serif; font-size:12px; padding-left:12px;">
+                                                                    <a href="{{ link.url }}" style="color:#38B275;">{{ link.label }}</a>
+                                                                </td>
+                                                                {% endfor %}
+                                                            {% elseif menu_items %}
+                                                                {% for item in menu_items %}
+                                                                <td style="font-family:Arial, sans-serif; font-size:12px; padding-left:12px;">
+                                                                    <a href="{{ item.url }}" style="color:#38B275;">{{ item.label }}</a>
+                                                                </td>
+                                                                {% endfor %}
+                                                            {% else %}
+                                                                <td style="font-family:Arial, sans-serif; font-size:12px; padding-left:12px;">
+                                                                    <a href="#" style="color:#38B275;">Termeni &amp; Condiții</a>
+                                                                </td>
+                                                                <td style="font-family:Arial, sans-serif; font-size:12px; padding-left:12px;">
+                                                                    <a href="#" style="color:#38B275;">Politica de Confidențialitate</a>
+                                                                </td>
+                                                            {% endif %}
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            {% if social_links %}
+                                            <tr>
+                                                <td colspan="2" align="center" style="padding-top:14px;">
+                                                    <table role="presentation" cellpadding="0" cellspacing="0">
+                                                        <tr>
+                                                            {% for social_link in social_links %}
+                                                            <td align="center" valign="middle" style="padding:0 6px;">
+                                                                <a title="{{ social_link.label|default(social_link.name) }}" href="{{ social_link.url }}" style="display:inline-block;">
+                                                                    {% if social_link.image %}
+                                                                    <img src="{{ social_link.image }}" alt="{{ social_link.label|default(social_link.name) }}" width="24" height="24" style="display:block; width:24px; height:24px;">
+                                                                    {% else %}
+                                                                    <span style="font-family:Arial, sans-serif; color:#D1DAE6; font-size:12px;">{{ social_link.label|default(social_link.name|default('Social')) }}</span>
+                                                                    {% endif %}
+                                                                </a>
+                                                            </td>
+                                                            {% endfor %}
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            {% endif %}
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td height="24" style="line-height:24px; font-size:0;">&nbsp;</td>
+                    </tr>
+                </table><!-- /600 container -->
+            </td>
+        </tr>
+    </table><!-- /100% -->
+</center>
+
+</body>
+</html>

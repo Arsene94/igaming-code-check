@@ -1,0 +1,33 @@
+{#
+{
+  "hero": {
+    "icon_char": "✅",
+    "icon_background": "@colors.jade",
+    "title_html": "Rezervarea este <span style=\"color:@{colors.jade};\">confirmată!</span>",
+    "message_lines": [
+      "Mulțumim, <strong>@{customer_display_name}</strong>! Mașina ta te va aștepta la locul stabilit.",
+      "Pregătim totul astfel încât predarea să dureze sub 5 minute."
+    ],
+    "badge_label": "Rezervarea @{booking_number}",
+    "badge_background": "#e6f5ef",
+    "badge_color": "@colors.jade"
+  },
+  "cta_buttons": [
+    {
+      "label": "Vezi recomandările de drum",
+      "url": "@links.blog",
+      "variant": "primary"
+    },
+    {
+      "label": "Adaugă în calendar",
+      "url": "@links.calendar",
+      "variant": "secondary"
+    }
+  ],
+  "footer_note": "Ne vedem curând! Dacă planurile se schimbă, anunță-ne din timp pentru a reprograma rezervarea.",
+  "reservation_title": "Rezervarea ta confirmată"
+}
+#}
+{{ header|raw }}
+{% include 'booking/base_email.twig' %}
+{{ footer|raw }}
